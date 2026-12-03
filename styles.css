@@ -1,0 +1,510 @@
+/* =============================================
+   PlantSwap Capstone
+   One shared stylesheet for all 3 pages, built on my
+   Module 1 "Lunaris" design system.
+   1. Reset
+   2. Tokens
+   3. Base text
+   4. Skip link
+   5. Header and navigation (Module 5)
+   6. Page layout
+   7. Figure, badge, and shape (Modules 2 and 4)
+   8. Action button and effect (Module 6)
+   9. Table (Module 2)
+   10. Form (Module 3)
+   11. Focus
+   12. Reduced motion
+   13. Wide screens
+   ============================================= */
+
+
+/* ---------- 1. RESET ---------- */
+
+/* Padding and borders count inside an element's width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove the browser's default page margin */
+body {
+  margin: 0;
+}
+
+/* Images shrink to fit small screens without stretching */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Form controls use the page font */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+
+/* ---------- 2. TOKENS ---------- */
+
+/* Lunaris colors, spacing, fonts, and layers in one place */
+:root {
+  /* Base colors */
+  --cream: #F6F1E7;
+  --cream-light: #FFFCF6;
+  --sand: #EDE5D6;
+  --charcoal: #1D1A18;
+  --stone: #5A524B;
+  --taupe: #857A6D;
+  --red: #9B1C1F;
+  --red-dark: #7A1418;
+  --gold: #F2C94C;
+  --white: #FFFFFF;
+  --error-red: #B3261E;
+
+  /* Semantic colors: what each color is used for */
+  --color-bg: var(--cream);
+  --color-surface: var(--cream-light);
+  --color-surface-alt: var(--sand);
+  --color-text: var(--charcoal);
+  --color-text-muted: var(--stone);
+  --color-border: var(--taupe);
+  --color-action: var(--red);
+  --color-action-hover: var(--red-dark);
+  --color-on-action: var(--white);
+  --color-accent: var(--gold);
+  --color-focus: var(--charcoal);
+  --color-error: var(--error-red);
+
+  /* Spacing */
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 3rem;
+
+  /* Sizing and corners */
+  --measure: 65ch;
+  --page-width: 70rem;
+  --control-height: 2.75rem;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  /* Fonts, with fallbacks if Google Fonts doesn't load */
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-body: "Montserrat", Arial, sans-serif;
+
+  /* Layer scale for positioned items */
+  --layer-raised: 10;
+  --layer-skip: 20;
+}
+
+
+/* ---------- 3. BASE TEXT ---------- */
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Headings grow with the screen but stay readable on phones */
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+
+/* Keep paragraphs at a comfortable reading width */
+p {
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--color-action);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+
+/* ---------- 4. SKIP LINK ---------- */
+
+/* Hidden above the page until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: -6rem;
+  left: var(--space-sm);
+  z-index: var(--layer-skip);
+  padding: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+
+/* ---------- 5. HEADER AND NAVIGATION ---------- */
+
+.site-header {
+  padding: var(--space-md);
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+/* Brand link with the leaf logo next to the name */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 2rem;
+}
+
+/* Menu button, big enough to tap */
+.menu-button {
+  min-height: var(--control-height);
+  margin-top: 0.75rem;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-action);
+  background: var(--color-on-action);
+  border: 2px solid var(--color-on-action);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Phone layout: links stacked */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.75rem;
+  color: var(--color-on-action);
+  text-decoration: none;
+}
+
+/* Hover */
+.nav-list a:hover {
+  text-decoration: underline;
+}
+
+/* While clicking */
+.nav-list a:active {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* Current page: bold with a gold bar, not color alone */
+.nav-list a[aria-current="page"] {
+  font-weight: 700;
+  border-inline-start: 4px solid var(--color-accent);
+}
+
+/* Hide the links only when JavaScript is on and the menu is closed */
+.js .nav-list[data-open="false"] {
+  display: none;
+}
+
+
+/* ---------- 6. PAGE LAYOUT ---------- */
+
+main,
+footer {
+  width: min(100% - 2rem, var(--page-width));
+  margin-inline: auto;
+}
+
+main {
+  padding-block: var(--space-xl);
+}
+
+footer {
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+
+/* ---------- 7. FIGURE, BADGE, AND SHAPE ---------- */
+
+/* position: relative makes the figure the anchor for the badge */
+.feature-figure {
+  position: relative;
+  max-width: 32rem;
+  margin: var(--space-lg) 0;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+figcaption {
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* "Free to join" badge pinned to the photo's corner.
+   pointer-events: none so it never blocks a click */
+.badge {
+  position: absolute;
+  inset-block-start: var(--space-lg);
+  inset-inline-end: var(--space-lg);
+  z-index: var(--layer-raised);
+  padding: var(--space-sm);
+  background: var(--color-accent);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Shape: slanted bottom edge on the photo, only if supported.
+   Without it, the photo is a normal rectangle */
+@supports (clip-path: polygon(0 0)) {
+  .feature-figure img {
+    clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+  }
+}
+
+
+/* ---------- 8. ACTION BUTTON AND EFFECT ---------- */
+
+/* Solid red under the gradient, so the text stays readable if the gradient is off */
+.action {
+  display: inline-block;
+  min-height: var(--control-height);
+  padding: 0.75rem var(--space-lg);
+  color: var(--color-on-action);
+  background-color: var(--color-action);
+  background-image: linear-gradient(135deg, var(--color-action), var(--color-action-hover));
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0.25rem 0 var(--charcoal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Decorative arrow; the link text already says where it goes */
+.action::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-start: 0.6em;
+  border-block-start: 0.14em solid currentColor;
+  border-inline-end: 0.14em solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* Hover and keyboard focus: lifts and the shadow grows */
+.action:hover,
+.action:focus-visible {
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0.375rem 0 var(--charcoal);
+}
+
+/* Pressed: moves down and the shadow shrinks */
+.action:active {
+  transform: translateY(0.125rem);
+  box-shadow: 0 0.125rem 0 var(--charcoal);
+}
+
+
+/* ---------- 9. TABLE ---------- */
+
+/* Wide table scrolls inside its own box instead of the whole page */
+.table-region {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+caption {
+  padding-bottom: var(--space-sm);
+  text-align: left;
+  font-weight: 700;
+}
+
+th,
+td {
+  padding: 0.6rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead {
+  background: var(--color-surface-alt);
+}
+
+
+/* ---------- 10. FORM ---------- */
+
+form,
+fieldset,
+.field {
+  display: grid;
+  gap: 0.65rem;
+}
+
+form {
+  max-width: 40rem;
+  gap: var(--space-lg);
+}
+
+fieldset {
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+legend,
+label {
+  font-weight: 700;
+}
+
+/* Hint text under labels */
+.help {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* Checkbox and radio choices */
+.choice {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  padding: var(--space-sm) 0;
+  font-weight: 400;
+}
+
+.choice input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--color-action);
+}
+
+/* Submit button: Lunaris pill */
+button[type="submit"] {
+  justify-self: start;
+  min-height: var(--control-height);
+  padding: 0.75rem var(--space-lg);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  border: 2px solid var(--color-action);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background: var(--color-action-hover);
+  border-color: var(--color-action-hover);
+}
+
+/* Error message box: red bar and "Error:" text, not color alone */
+.error-summary,
+.field-error {
+  padding: var(--space-md);
+  border-inline-start: 0.4rem solid var(--color-error);
+  background: #FFF1F0;
+}
+
+.field-error input {
+  border-color: var(--color-error);
+}
+
+
+/* ---------- 11. FOCUS ---------- */
+
+/* Thick dark outline for keyboard users on the page */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Gold outline in the red header, where dark wouldn't show */
+.site-header :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+
+/* ---------- 12. REDUCED MOTION ---------- */
+
+/* Only animates for people who haven't turned on "reduce motion" */
+@media (prefers-reduced-motion: no-preference) {
+  .action {
+    transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+  }
+}
+
+
+/* ---------- 13. WIDE SCREENS ---------- */
+
+/* Retest this breakpoint with the 3 new nav labels and Lunaris fonts */
+@media (min-width: 48rem) {
+  .menu-button {
+    display: none;
+  }
+
+  /* Always show the links in a row, even if the menu was left closed */
+  .nav-list,
+  .js .nav-list[data-open] {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .nav-list a {
+    white-space: nowrap;
+  }
+}
