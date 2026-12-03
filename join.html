@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Sign up for a PlantSwap event and tell us what you're bringing.">
+    <title>Join a Swap | PlantSwap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Montserrat:wght@400;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="navigation.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"
+                focusable="false">
+                <path class="leaf-shape" d="M28 4C14 4 4 12 4 24c0 2 1 4 1 4s2-1 4-1c12 0 19-10 19-23z" />
+                <path class="leaf-vein" d="M6 26C12 18 18 12 24 8" />
+            </svg>PlantSwap</a>
+        <nav aria-label="Primary navigation"><button class="menu-button" type="button" aria-controls="primary-nav"
+                aria-expanded="false" hidden>Menu</button>
+            <ul class="nav-list" id="primary-nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Swap Events</a></li>
+                <li><a href="join.html" aria-current="page">Join a Swap</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">
+        <h1>Join a Swap</h1>
+        <p>Sign up to save your table spot. It takes about 2 minutes. Fields marked "(required)" must be filled in.</p>
+        <p class="help">If something needs fixing when you submit, a message will appear by that field. Your other
+            answers stay filled in, so you only need to fix that one.</p>
+
+        <form method="get">
+            <fieldset>
+                <legend>About you</legend>
+                <div class="field">
+                    <label for="nickname">First name or nickname (required)</label>
+                    <p class="help" id="nickname-help">Up to 40 characters.</p>
+                    <input id="nickname" name="nickname" type="text" autocomplete="given-name" maxlength="40" required
+                        aria-describedby="nickname-help">
+                </div>
+                <div class="field">
+                    <label for="email">Email address (required)</label>
+                    <p class="help" id="email-help">Example: name@example.com</p>
+                    <input id="email" name="email" type="email" autocomplete="email" required
+                        aria-describedby="email-help">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Your swap</legend>
+                <div class="field">
+                    <label for="session">Which swap? (required)</label>
+                    <select id="session" name="session" required>
+                        <option value="">Select a date</option>
+                        <option value="jan">Saturday, January 2</option>
+                        <option value="feb">Saturday, February 6</option>
+                        <option value="mar">Saturday, March 6</option>
+                        <option value="apr">Saturday, April 3</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="plant-count">How many plants are you bringing? (required)</label>
+                    <p class="help" id="plant-count-help">Enter a number from 1 to 5.</p>
+                    <input id="plant-count" name="plant_count" type="number" inputmode="numeric" min="1" max="5"
+                        required aria-describedby="plant-count-help">
+                </div>
+                <fieldset>
+                    <legend>Care level of your plants (required)</legend>
+                    <label class="choice"><input type="radio" name="care_level" value="easy" required> Easy</label>
+                    <label class="choice"><input type="radio" name="care_level" value="medium"> Medium</label>
+                    <label class="choice"><input type="radio" name="care_level" value="expert"> Expert</label>
+                </fieldset>
+                <label class="choice">
+                    <input type="checkbox" name="pest_free" value="confirmed" required> I confirm my plants are free of
+                    pests (required)
+                </label>
+            </fieldset>
+
+            <button type="submit">Save my spot</button>
+        </form>
+    </main>
+    <footer>
+        <p>&copy; 2026 PlantSwap</p>
+    </footer>
+</body>
+
+</html>
