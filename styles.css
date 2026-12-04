@@ -512,7 +512,6 @@ button[type="submit"]:hover {
     display: none;
   }
 
-  /* Always show the links in a row, even if the menu was left closed */
   .nav-list,
   .js .nav-list[data-open] {
     display: flex;
