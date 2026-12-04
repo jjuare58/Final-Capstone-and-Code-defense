@@ -506,8 +506,8 @@ button[type="submit"]:hover {
 
 /* ---------- 13. WIDE SCREENS ---------- */
 
-/* Retest this breakpoint with the 3 new nav labels and Lunaris fonts */
-@media (min-width: 48rem) {
+/* Wide screens: the 3 links fit in one row at about 365px, so 25rem gives a little extra room */
+@media (min-width: 25rem) {
   .menu-button {
     display: none;
   }
